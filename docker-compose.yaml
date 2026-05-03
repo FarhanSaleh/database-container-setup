@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: base_postgres
+    restart: always
+    ports:
+      - "5433:5432"
+    volumes:
+      - type: volume
+        source: base_postgres_volume
+        target: /var/lib/postgresql
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: rahasia_db
+      POSTGRES_DB: postgres
+    networks:
+      - base_network
+  redis:
+    image: redis:latest
+    container_name: base_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - type: volume
+        source: base_redis_volume
+        target: /data
+  pgadmin_panel:
+    image: dpage/pgadmin4
+    container_name: base_pgadmin
+    networks:
+      - base_network
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@email.com
+      PGADMIN_DEFAULT_PASSWORD: 112233
+    ports:
+      - "8090:80"
+
+networks:
+  base_network:
+    driver: bridge
+
+volumes:
+  base_postgres_volume:
+  base_redis_volume:
